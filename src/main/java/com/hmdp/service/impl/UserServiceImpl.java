@@ -50,7 +50,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
     public void sendCode(String phone, HttpSession session) {
         // 验证手机格式
         if(RegexUtils.isPhoneInvalid(phone)){
-            throw new IllegalArgumentException("手机号格式错误");
+            throw new LoginException(ExceptionConstant.PHONE_ERROR);
         }
 
         // 生成验证码
@@ -72,7 +72,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
     public String login(LoginFormDTO loginForm, HttpSession session) {
         // 验证手机号格式
         if(RegexUtils.isPhoneInvalid(loginForm.getPhone())){
-            throw new IllegalArgumentException(ExceptionConstant.PHONE_ERROR);
+            throw new LoginException(ExceptionConstant.PHONE_ERROR);
         }
 
         // 验证验证码

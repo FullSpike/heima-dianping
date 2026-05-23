@@ -20,8 +20,12 @@ public class RedisRefreshInterceptor implements HandlerInterceptor {
 
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
+        log.info("刷新redis时间");
+
+        String token = request.getHeader("Authorization");
+
         //刷新redis时间
-        stringRedisTemplate.opsForValue().getAndExpire(RedisConstants.LOGIN_USER_KEY,RedisConstants.LOGIN_USER_TTL, TimeUnit.SECONDS);
+        stringRedisTemplate.opsForValue().getAndExpire(RedisConstants.LOGIN_USER_KEY + token, RedisConstants.LOGIN_USER_TTL, TimeUnit.SECONDS);
 
         return true;
     }

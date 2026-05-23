@@ -27,7 +27,7 @@ public class User implements Serializable {
     private static final long serialVersionUID = 1L;
 
     /**
-     * 主键
+     * 主键，自增类型
      */
     @TableId(value = "id", type = IdType.AUTO)
     private Long id;
