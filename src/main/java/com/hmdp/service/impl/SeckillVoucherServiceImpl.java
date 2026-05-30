@@ -104,7 +104,7 @@ public class SeckillVoucherServiceImpl extends ServiceImpl<SeckillVoucherMapper,
                     VoucherOrder voucherOrder = ORDER_BLOCKING_QUEUE.take();
                     log.info("从阻塞队列中取出订单");
 
-                    // 获取优惠券
+                    /*// 获取优惠券
                     Voucher voucher = voucherMapper.selectById(voucherOrder.getVoucherId());
                     if(voucher.getBeginTime().isAfter(LocalDateTime.now())){
                         throw new VoucherOrderBussinessException(ExceptionConstant.NOT_STARTED);
@@ -114,7 +114,7 @@ public class SeckillVoucherServiceImpl extends ServiceImpl<SeckillVoucherMapper,
                     }
                     if(voucher.getStock() <= 0){
                         throw new VoucherOrderBussinessException(ExceptionConstant.STOCK_NOT_ENOUGH);
-                    }
+                    }*/
 
                     // 创建订单，修改数据
                     proxy.createVoucherOrder(voucherOrder);
@@ -166,8 +166,6 @@ public class SeckillVoucherServiceImpl extends ServiceImpl<SeckillVoucherMapper,
             // 解锁
             rLock.unlock();
         }
-
-
     }
 
 

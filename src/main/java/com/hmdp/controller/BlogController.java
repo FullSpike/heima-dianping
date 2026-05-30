@@ -10,6 +10,7 @@ import com.hmdp.service.IBlogService;
 import com.hmdp.service.IUserService;
 import com.hmdp.utils.SystemConstants;
 import com.hmdp.utils.UserHolder;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
@@ -25,6 +26,7 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/blog")
+@Slf4j
 public class BlogController {
 
     @Resource
@@ -45,9 +47,8 @@ public class BlogController {
 
     @PutMapping("/like/{id}")
     public Result likeBlog(@PathVariable("id") Long id) {
-        // 修改点赞数量
-        blogService.update()
-                .setSql("liked = liked + 1").eq("id", id).update();
+        log.info("点赞探店博文:{}", id);
+        blogService.like(id);
         return Result.ok();
     }
 
@@ -63,21 +64,41 @@ public class BlogController {
         return Result.ok(records);
     }
 
+    /**
+     *
+     * 查询热门探店博文
+     * @param current
+     * @return
+     */
     @GetMapping("/hot")
     public Result queryHotBlog(@RequestParam(value = "current", defaultValue = "1") Integer current) {
-        // 根据用户查询
-        Page<Blog> page = blogService.query()
-                .orderByDesc("liked")
-                .page(new Page<>(current, SystemConstants.MAX_PAGE_SIZE));
-        // 获取当前页数据
-        List<Blog> records = page.getRecords();
-        // 查询用户
-        records.forEach(blog ->{
-            Long userId = blog.getUserId();
-            User user = userService.getById(userId);
-            blog.setName(user.getNickName());
-            blog.setIcon(user.getIcon());
-        });
+        log.info("查询热门探店博文:{}", current);
+        List<Blog> records = blogService.pageQuery(current);
+        return Result.ok(records);
+    }
+
+    /**
+     *
+     * 根据id查询探店博文
+     * @param id
+     * @return
+     */
+    @GetMapping("/{id}")
+    public Result queryById(@PathVariable("id") Long id) {
+        log.info("根据id查询探店博文", id);
+        Blog blog = blogService.queryById(id);
+        return Result.ok(blog);
+    }
+
+    /**
+     * 获取blog点赞最早的五个用户
+     * @param id
+     * @return
+     */
+    @GetMapping("/likes/{id}")
+    public Result queryTop5Like(@PathVariable Long id){
+        log.info("根据id查询探店博文点赞最早的五个用户", id);
+        List<UserDTO> records = blogService.queryTop5Like(id);
         return Result.ok(records);
     }
 }
