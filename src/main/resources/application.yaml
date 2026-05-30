@@ -1,6 +1,9 @@
 server:
   port: 8081
 spring:
+  aop:
+    proxy-target-class: true
+    expose-proxy: true
   application:
     name: hmdp
   datasource:
@@ -25,3 +28,5 @@ mybatis-plus:
 logging:
   level:
     com.hmdp: debug
+
+

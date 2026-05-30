@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hmdp.mapper.VoucherOrderMapper">
+    <insert id="save">
+        insert into tb_voucher_order (user_id, id, voucher_id)
+        values (#{userId}, #{id},  #{voucherId})
+    </insert>
+
+
+    <select id="get" resultType="com.hmdp.entity.VoucherOrder">
+        SELECT * FROM tb_voucher_order
+        <where>
+            <if test="userId != null">and user_id = #{userId}</if>
+            <if test="voucherId != null">and voucher_id = #{voucherId}</if>
+        </where>
+    </select>
+</mapper>
